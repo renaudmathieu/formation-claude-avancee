@@ -22,6 +22,7 @@ Nature : `code` quand le contrôle est exact et rejouable, `jugement` quand il p
 | Skill `/ajouter-tool` | `.claude/skills/ajouter-tool/SKILL.md` | jugement | 5 |
 | Skill `/carte-harnais` | `.claude/skills/carte-harnais/SKILL.md` | jugement | 5 |
 | Consignes et descriptions du serveur MCP | `escale/mcp_server.py` | jugement | 6 |
+| Contenu des tools balisé `contenu_externe` : une donnée, jamais un ordre | `escale/assistant.py` | jugement | 8 |
 
 ## Barrières : elles empêchent, pendant l'action
 
@@ -35,6 +36,9 @@ Nature : `code` quand le contrôle est exact et rejouable, `jugement` quand il p
 | Réservation refusée à Claude Code (deny sur le tool MCP `book_hotel`) | `.claude/settings.json` | code | 6 |
 | Entrées de `book_hotel` validées par le serveur | `escale/tools/booking.py` | code | 6 |
 | Garde du mod sur `book_hotel` : la question, ou le refus s'il n'y a personne | `outils/compteur-escale/hooks/register.tsx` | code | 7 |
+| Budget de la tâche en dollars | `escale/agent.py` | code | 8 |
+| Confirmation humaine avant un tool marqué `needs_confirmation`, refus par défaut | `escale/toolbox.py` | jugement | 8 |
+| Même garde avec l'Agent SDK : hook PreToolUse, `max_turns`, `max_budget_usd` | `escale/agent_sdk.py` | code | 8 |
 
 ## Capteurs : ils prouvent, après l'action
 
@@ -52,6 +56,7 @@ Nature : `code` quand le contrôle est exact et rejouable, `jugement` quand il p
 | Page piégée, pour rejouer l'injection | `docs/page-piegee.md` | jugement | 6 |
 | Compteur de tokens et de cache par tour, panneau `/cout` | `outils/compteur-escale/` | code | 7 |
 | Tests du mod | `outils/compteur-escale/tests/compteur.test.tsx` | code | 7 |
+| Journal des événements de l'agent (tool, arguments, durée, coût) | `tests/test_agent_guards.py` | code | 8 |
 
 ## Boucle : une erreur vue deux fois devient une règle
 
