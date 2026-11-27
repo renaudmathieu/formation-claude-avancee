@@ -22,8 +22,9 @@ Nature : `code` quand le contrôle est exact et rejouable, `jugement` quand il p
 | Skill `/ajouter-tool` | `.claude/skills/ajouter-tool/SKILL.md` | jugement | 5 |
 | Skill `/carte-harnais` | `.claude/skills/carte-harnais/SKILL.md` | jugement | 5 |
 | Consignes et descriptions du serveur MCP | `escale/mcp_server.py` | jugement | 6 |
-| Contenu des tools balisé `contenu_externe` : une donnée, jamais un ordre | `escale/assistant.py` | jugement | 8 |
+| Contenu des tools balisé `contenu_externe` : une donnée, jamais un ordre | `escale/agent.py` | jugement | 8 |
 | Consigne de citation et de refus hors corpus | `escale/rag.py` | jugement | 9 |
+| Prompt système de l'agent, versionné et journalisé | `prompts/assistant.v1.md` | jugement | 10 |
 
 ## Barrières : elles empêchent, pendant l'action
 
@@ -40,6 +41,9 @@ Nature : `code` quand le contrôle est exact et rejouable, `jugement` quand il p
 | Budget de la tâche en dollars | `escale/agent.py` | code | 8 |
 | Confirmation humaine avant un tool marqué `needs_confirmation`, refus par défaut | `escale/toolbox.py` | jugement | 8 |
 | Même garde avec l'Agent SDK : hook PreToolUse, `max_turns`, `max_budget_usd` | `escale/agent_sdk.py` | code | 8 |
+| Quota par utilisateur | `escale/quota.py` | code | 10 |
+| Disjoncteur et message dégradé quand l'API échoue en boucle | `escale/resilience.py` | code | 10 |
+| Bornes du mode headless : lecture seule, tours, dollars | `.github/workflows/revue-escale.yml` | code | 10 |
 
 ## Capteurs : ils prouvent, après l'action
 
@@ -60,6 +64,9 @@ Nature : `code` quand le contrôle est exact et rejouable, `jugement` quand il p
 | Journal des événements de l'agent (tool, arguments, durée, coût) | `tests/test_agent_guards.py` | code | 8 |
 | Taux de récupération (recall@k) sur vingt-quatre questions | `evals/run_rag.py` | code | 9 |
 | Citations vérifiées contre les passages retrouvés | `tests/test_rag.py` | code | 9 |
+| Journal JSON par appel, avec le coût et la version du prompt | `escale/trace.py` | code | 10 |
+| Coût par question, agrégé depuis le journal | `scripts/cout_par_question.py` | code | 10 |
+| Revue headless de chaque pull request contre CLAUDE.md | `.github/workflows/revue-escale.yml` | jugement | 10 |
 
 ## Boucle : une erreur vue deux fois devient une règle
 
