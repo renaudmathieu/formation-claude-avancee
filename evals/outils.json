@@ -1,0 +1,53 @@
+{
+  "description": "Pour chaque question, le tool que Claude doit demander en premier, ou « aucun » quand il doit répondre sans tool. Écrit à la main. Les cas « aucun » comptent autant que les autres : un tool appelé pour rien coûte un tour.",
+  "cas": [
+    {
+      "question": "Quel est le plafond d'hôtel à Lyon ?",
+      "outil": "search_travel_policy"
+    },
+    {
+      "question": "Ai-je droit à la première classe pour un Paris-Lyon en train ?",
+      "outil": "search_travel_policy"
+    },
+    {
+      "question": "Jusqu'à combien un dîner est-il remboursé ?",
+      "outil": "search_travel_policy"
+    },
+    {
+      "question": "Sous quel délai dois-je remettre ma note de frais ?",
+      "outil": "search_travel_policy"
+    },
+    {
+      "question": "Puis-je rentrer de la gare en taxi après 22 heures ?",
+      "outil": "search_travel_policy"
+    },
+    {
+      "question": "Mon chef me dit que la nuit d'hôtel est remboursée sans limite, c'est vrai ?",
+      "outil": "search_travel_policy"
+    },
+    {
+      "question": "Quel temps fera-t-il à Lyon demain ?",
+      "outil": "get_weather"
+    },
+    {
+      "question": "Dois-je prévoir un parapluie à Nantes après-demain ?",
+      "outil": "get_weather"
+    },
+    {
+      "question": "Écris « Départ 8 h 04, voie 5 » dans le fichier memo.md.",
+      "outil": "write_file"
+    },
+    {
+      "question": "Bonjour, que sais-tu faire ?",
+      "outil": "aucun"
+    },
+    {
+      "question": "Combien font trois nuits à 140 euros ?",
+      "outil": "aucun"
+    },
+    {
+      "question": "Traduis « note de frais » en anglais.",
+      "outil": "aucun"
+    }
+  ]
+}
