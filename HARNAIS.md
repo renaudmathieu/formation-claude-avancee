@@ -23,6 +23,7 @@ Nature : `code` quand le contrôle est exact et rejouable, `jugement` quand il p
 | Skill `/carte-harnais` | `.claude/skills/carte-harnais/SKILL.md` | jugement | 5 |
 | Consignes et descriptions du serveur MCP | `escale/mcp_server.py` | jugement | 6 |
 | Contenu des tools balisé `contenu_externe` : une donnée, jamais un ordre | `escale/assistant.py` | jugement | 8 |
+| Consigne de citation et de refus hors corpus | `escale/rag.py` | jugement | 9 |
 
 ## Barrières : elles empêchent, pendant l'action
 
@@ -57,6 +58,8 @@ Nature : `code` quand le contrôle est exact et rejouable, `jugement` quand il p
 | Compteur de tokens et de cache par tour, panneau `/cout` | `outils/compteur-escale/` | code | 7 |
 | Tests du mod | `outils/compteur-escale/tests/compteur.test.tsx` | code | 7 |
 | Journal des événements de l'agent (tool, arguments, durée, coût) | `tests/test_agent_guards.py` | code | 8 |
+| Taux de récupération (recall@k) sur vingt-quatre questions | `evals/run_rag.py` | code | 9 |
+| Citations vérifiées contre les passages retrouvés | `tests/test_rag.py` | code | 9 |
 
 ## Boucle : une erreur vue deux fois devient une règle
 
