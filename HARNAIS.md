@@ -1,0 +1,54 @@
+# La carte du harnais d'Escale
+
+Agent = modèle + harnais. Le modèle est le même pour tout le monde : cette carte dit ce qui l'entoure dans ce dépôt, et où le trouver. Elle se lit de gauche à droite : ce que le modèle lit avant d'agir, ce qui l'arrête pendant, ce qui prouve après.
+
+Elle se met à jour avec `/carte-harnais`. `tests/test_harnais.py` échoue si un chemin cité n'existe plus, ou si un hook, une rule, un skill ou une évaluation du dépôt n'y figure pas.
+
+Nature : `code` quand le contrôle est exact et rejouable, `jugement` quand il passe par un modèle ou un humain.
+
+## Guides : ils orientent, avant l'action
+
+| Pièce | Où | Nature | Section |
+| --- | --- | --- | --- |
+| Prompt d'extraction, versionné | `prompts/extraction.v2.md` | jugement | 3 |
+| Sortie structurée de l'extraction | `escale/extraction.py` | code | 3 |
+| Prompt système de l'agent | `escale/assistant.py` | jugement | 4 |
+| Descriptions et schémas des tools | `escale/tools/` | jugement | 4 |
+| Ce que Claude Code ne peut pas deviner | `CLAUDE.md` | jugement | 5 |
+| Rule : appels à l'API | `.claude/rules/api.md` | jugement | 5 |
+| Rule : tools de l'agent | `.claude/rules/outils.md` | jugement | 5 |
+| Rule : tests | `.claude/rules/tests.md` | jugement | 5 |
+| Rule : pages de la politique | `.claude/rules/politique.md` | jugement | 5 |
+| Skill `/ajouter-tool` | `.claude/skills/ajouter-tool/SKILL.md` | jugement | 5 |
+| Skill `/carte-harnais` | `.claude/skills/carte-harnais/SKILL.md` | jugement | 5 |
+
+## Barrières : elles empêchent, pendant l'action
+
+| Pièce | Où | Nature | Section |
+| --- | --- | --- | --- |
+| Borne de tours de la boucle | `escale/agent.py` | code | 4 |
+| Écriture limitée à `sortie/` | `escale/tools/files.py` | code | 4 |
+| Règles deny (secrets, push, reset) | `.claude/settings.json` | code | 5 |
+| Hook PreToolUse : commandes destructrices | `.claude/hooks/garde_bash.py` | code | 5 |
+| Relecture du plan avant d'agir (mode plan) | le geste, pas un fichier | jugement | 5 |
+
+## Capteurs : ils prouvent, après l'action
+
+| Pièce | Où | Nature | Section |
+| --- | --- | --- | --- |
+| Tests hors ligne, avec un faux client | `tests/` | code | 2 |
+| Évaluation du prompt d'extraction | `evals/run.py` | code | 3 |
+| Évaluation du choix de tool | `evals/run_tools.py` | code | 4 |
+| Hook PostToolUse : ruff sur chaque fichier écrit | `.claude/hooks/lint_apres_edition.py` | code | 5 |
+| Hook Stop : pas de conclusion sur des tests rouges | `.claude/hooks/tests-verts.sh` | code | 5 |
+| Contrôle de forme des définitions de tools | `.claude/skills/ajouter-tool/scripts/verifier.py` | code | 5 |
+| Évaluation du skill `/ajouter-tool` | `.claude/skills/ajouter-tool/evals/` | jugement | 5 |
+| Test de cette carte | `tests/test_harnais.py` | code | 5 |
+
+## Boucle : une erreur vue deux fois devient une règle
+
+| Où ça s'écrit | Ce qu'on y note | Section |
+| --- | --- | --- |
+| `NOTES.md` | La règle de routage des modèles, et ce qu'on a mesuré | 1 |
+| `CHANGELOG.md` | Chaque version de prompt et son taux de réussite | 3 |
+| `HARNAIS.md` | Chaque pièce ajoutée, et pourquoi elle est à cet étage | 5 |
