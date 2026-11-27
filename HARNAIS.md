@@ -34,6 +34,7 @@ Nature : `code` quand le contrôle est exact et rejouable, `jugement` quand il p
 | Relecture du plan avant d'agir (mode plan) | le geste, pas un fichier | jugement | 5 |
 | Réservation refusée à Claude Code (deny sur le tool MCP `book_hotel`) | `.claude/settings.json` | code | 6 |
 | Entrées de `book_hotel` validées par le serveur | `escale/tools/booking.py` | code | 6 |
+| Garde du mod sur `book_hotel` : la question, ou le refus s'il n'y a personne | `outils/compteur-escale/hooks/register.tsx` | code | 7 |
 
 ## Capteurs : ils prouvent, après l'action
 
@@ -49,6 +50,8 @@ Nature : `code` quand le contrôle est exact et rejouable, `jugement` quand il p
 | Test de cette carte | `tests/test_harnais.py` | code | 5 |
 | Coût en contexte des définitions MCP, mesuré | `docs/contexte-mcp.md` | code | 6 |
 | Page piégée, pour rejouer l'injection | `docs/page-piegee.md` | jugement | 6 |
+| Compteur de tokens et de cache par tour, panneau `/cout` | `outils/compteur-escale/` | code | 7 |
+| Tests du mod | `outils/compteur-escale/tests/compteur.test.tsx` | code | 7 |
 
 ## Boucle : une erreur vue deux fois devient une règle
 
