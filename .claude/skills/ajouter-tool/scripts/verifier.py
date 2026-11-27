@@ -47,9 +47,11 @@ def check(tools) -> list[str]:
 
 def main() -> int:
     sys.path.insert(0, str(ROOT))
-    from escale.assistant import build_toolbox
+    from escale import assistant
 
-    tools = list(build_toolbox().tools.values())
+    # The check needs no network: a remote server answers for its own definitions.
+    assistant.remote_tools = list
+    tools = list(assistant.build_toolbox().tools.values())
     lines = check(tools)
     if lines:
         print("Définitions à corriger :")

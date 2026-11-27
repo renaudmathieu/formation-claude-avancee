@@ -1,6 +1,15 @@
+import pytest
+
+from escale import assistant
 from escale.assistant import build_toolbox
 from evals import run_tools
 from tests.fakes import FakeClient, response, text, thinking, tool_use
+
+
+@pytest.fixture(autouse=True)
+def no_mcp_server(monkeypatch):
+    """No network in a test: the toolbox is built from the local tools only."""
+    monkeypatch.setattr(assistant, "remote_tools", list)
 
 
 def test_the_cases_name_tools_that_exist():

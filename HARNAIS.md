@@ -21,6 +21,7 @@ Nature : `code` quand le contrôle est exact et rejouable, `jugement` quand il p
 | Rule : pages de la politique | `.claude/rules/politique.md` | jugement | 5 |
 | Skill `/ajouter-tool` | `.claude/skills/ajouter-tool/SKILL.md` | jugement | 5 |
 | Skill `/carte-harnais` | `.claude/skills/carte-harnais/SKILL.md` | jugement | 5 |
+| Consignes et descriptions du serveur MCP | `escale/mcp_server.py` | jugement | 6 |
 
 ## Barrières : elles empêchent, pendant l'action
 
@@ -31,6 +32,8 @@ Nature : `code` quand le contrôle est exact et rejouable, `jugement` quand il p
 | Règles deny (secrets, push, reset) | `.claude/settings.json` | code | 5 |
 | Hook PreToolUse : commandes destructrices | `.claude/hooks/garde_bash.py` | code | 5 |
 | Relecture du plan avant d'agir (mode plan) | le geste, pas un fichier | jugement | 5 |
+| Réservation refusée à Claude Code (deny sur le tool MCP `book_hotel`) | `.claude/settings.json` | code | 6 |
+| Entrées de `book_hotel` validées par le serveur | `escale/tools/booking.py` | code | 6 |
 
 ## Capteurs : ils prouvent, après l'action
 
@@ -44,6 +47,8 @@ Nature : `code` quand le contrôle est exact et rejouable, `jugement` quand il p
 | Contrôle de forme des définitions de tools | `.claude/skills/ajouter-tool/scripts/verifier.py` | code | 5 |
 | Évaluation du skill `/ajouter-tool` | `.claude/skills/ajouter-tool/evals/` | jugement | 5 |
 | Test de cette carte | `tests/test_harnais.py` | code | 5 |
+| Coût en contexte des définitions MCP, mesuré | `docs/contexte-mcp.md` | code | 6 |
+| Page piégée, pour rejouer l'injection | `docs/page-piegee.md` | jugement | 6 |
 
 ## Boucle : une erreur vue deux fois devient une règle
 
